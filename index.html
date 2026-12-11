@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benefits Enrollment Form - Bold Penguin</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #FBF6EE;
+            color: #001D00;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 50px;
+            box-shadow: 0 2px 10px rgba(0, 29, 0, 0.1);
+        }
+
+        .header {
+            border-bottom: 3px solid #43DCC9;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 300;
+            color: #001D00;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            color: #001D00;
+            opacity: 0.7;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 500;
+            color: #001D00;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E1F480;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 500;
+            color: #001D00;
+            margin: 25px 0 15px 0;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #001D00;
+            margin: 25px 0 15px 0;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #001D00;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 12px 15px;
+            border: 2px solid #001D00;
+            background-color: #FFFFFF;
+            color: #001D00;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #43DCC9;
+            box-shadow: 0 0 0 3px rgba(67, 220, 201, 0.1);
+        }
+
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .plan-card {
+            border: 2px solid #001D00;
+            padding: 20px;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            border-color: #43DCC9;
+            box-shadow: 0 4px 12px rgba(67, 220, 201, 0.15);
+        }
+
+        .plan-card:has(input:disabled) {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .plan-card:has(input:disabled):hover {
+            border-color: #001D00;
+            box-shadow: none;
+        }
+
+        .plan-card.selected {
+            border-color: #43DCC9;
+            background-color: rgba(67, 220, 201, 0.05);
+        }
+
+        .plan-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .plan-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #001D00;
+            margin-bottom: 8px;
+        }
+
+        .plan-provider {
+            font-size: 13px;
+            color: #43DCC9;
+            margin-bottom: 12px;
+        }
+
+        .plan-price {
+            font-size: 32px;
+            font-weight: 300;
+            color: #001D00;
+            margin-bottom: 8px;
+        }
+
+        .plan-period {
+            font-size: 13px;
+            color: #001D00;
+            opacity: 0.6;
+        }
+
+        .plan-coverage {
+            font-size: 14px;
+            color: #001D00;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0, 29, 0, 0.1);
+        }
+
+        .waive-option {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(225, 244, 128, 0.1);
+            border: 2px solid #E1F480;
+        }
+
+        .waive-option label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .waive-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .info-box {
+            background-color: rgba(67, 220, 201, 0.1);
+            border-left: 4px solid #43DCC9;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .info-box li {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .dependent-entry {
+            border: 2px solid #001D00;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #FFFFFF;
+        }
+
+        .dependent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .dependent-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: #43DCC9;
+        }
+
+        .btn-remove {
+            background-color: transparent;
+            border: 2px solid #001D00;
+            color: #001D00;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-remove:hover {
+            background-color: #001D00;
+            color: #FBF6EE;
+        }
+
+        .btn-add {
+            background-color: #43DCC9;
+            border: none;
+            color: #001D00;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-add:hover {
+            background-color: #35b8a8;
+        }
+
+        .signature-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #001D00;
+        }
+
+        .signature-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .signature-box {
+            border-bottom: 2px solid #001D00;
+            padding-bottom: 5px;
+            min-height: 50px;
+        }
+
+        .btn-submit {
+            background-color: #001D00;
+            color: #FBF6EE;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 40px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #43DCC9;
+            color: #001D00;
+        }
+
+        .required {
+            color: #43DCC9;
+        }
+
+        .dependent-selector {
+            background-color: rgba(67, 220, 201, 0.05);
+            border: 2px solid #43DCC9;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .dependent-selector h3 {
+            font-size: 18px;
+            margin: 0 0 15px 0;
+            color: #001D00;
+        }
+
+        .dependent-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .dependent-checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background-color: #FFFFFF;
+            border: 2px solid rgba(0, 29, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .dependent-checkbox-item:hover {
+            border-color: #43DCC9;
+        }
+
+        .dependent-checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .dependent-checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .no-dependents-message {
+            font-size: 14px;
+            color: #001D00;
+            opacity: 0.6;
+            font-style: italic;
+        }
+
+        .document-links {
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: rgba(67, 220, 201, 0.05);
+            border-left: 4px solid #43DCC9;
+        }
+
+        .document-links-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #001D00;
+            margin-bottom: 12px;
+        }
+
+        .doc-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: #43DCC9;
+            color: #001D00;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-right: 10px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .doc-link:hover {
+            background-color: #35b8a8;
+        }
+
+        .doc-link::before {
+            content: "📄";
+            margin-right: 8px;
+        }
+
+        .signature-canvas-container {
+            position: relative;
+            border: 2px solid #001D00;
+            background-color: #FFFFFF;
+            cursor: crosshair;
+        }
+
+        #signatureCanvas {
+            display: block;
+            touch-action: none;
+        }
+
+        .signature-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-clear-signature {
+            background-color: transparent;
+            border: 2px solid #001D00;
+            color: #001D00;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-clear-signature:hover {
+            background-color: #001D00;
+            color: #FBF6EE;
+        }
+
+        .signature-status {
+            font-size: 12px;
+            color: #43DCC9;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .btn-submit,
+            .btn-add,
+            .btn-remove,
+            .btn-clear-signature {
+                display: none;
+            }
+
+            .document-links {
+                page-break-inside: avoid;
+            }
+
+            .plan-card {
+                page-break-inside: avoid;
+            }
+
+            .signature-section {
+                page-break-before: always;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dependent-checkboxes {
+                grid-template-columns: 1fr;
+            }
+
+            .signature-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="margin-bottom: 25px;">
+                <img src="./BP_Logo.svg" alt="Bold Penguin" style="height: 50px; width: auto;">
+            </div>
+            <h1>Benefits Enrollment Form</h1>
+            <div style="margin-top: 20px; padding: 15px; background-color: rgba(67, 220, 201, 0.1); border-left: 4px solid #43DCC9;">
+                <p style="font-size: 14px; color: #001D00; margin-bottom: 8px;"><strong>Important Information:</strong></p>
+                <p style="font-size: 13px; color: #001D00; line-height: 1.6;">
+                    Please complete all sections of this form. Fields marked with <span class="required">*</span> are required.
+                    Review all plan documents before making your selections. Your elections will remain in effect for the entire plan year
+                    unless you experience a qualifying life event.
+                </p>
+            </div>
+
+            <div style="margin-top: 20px; padding: 15px; background-color: rgba(225, 244, 128, 0.15); border-left: 4px solid #E1F480;">
+                <p style="font-size: 14px; color: #001D00; margin-bottom: 8px;"><strong>Submission Instructions:</strong></p>
+                <p style="font-size: 13px; color: #001D00; line-height: 1.6;">
+                    When you click "Submit", your completed form will be downloaded to your computer.
+                    <strong>Please email the downloaded file to: brett.patton@boldpenguin.com</strong>
+                </p>
+            </div>
+        </div>
+
+        <h2>Employee Information</h2>
+        <div class="form-section">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="yourname@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span class="required">*</span></label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Event Date</label>
+                    <input type="date" id="eventDate" name="eventDate">
+                </div>
+            </div>
+        </div>
+
+        <h2>Dependents</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Add any dependents you wish to cover under your benefits</p>
+
+        <div id="dependentsContainer">
+            <!-- Dependents will be added here dynamically -->
+        </div>
+
+        <button type="button" class="btn-add" onclick="addDependent()">+ Add Dependent</button>
+
+        <div class="dependent-selector" id="dependentSelector" style="display: none;">
+            <h3>Select Dependents for Coverage</h3>
+            <p style="font-size: 14px; margin-bottom: 15px; opacity: 0.8;">Check which dependents you want to include in your benefit plans</p>
+            <div id="dependentCheckboxes" class="dependent-checkboxes">
+                <!-- Dependent checkboxes will be added here dynamically -->
+            </div>
+        </div>
+
+        <h2>Medical Coverage</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Select one medical plan or waive coverage</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents & Resources</div>
+            <a href="./Medical/Anthem_Bold_Penguin_-HDHP_$5000_Summary_AS_OF_JULY_1_2026-7084a67a.pdf" class="doc-link" target="_blank">HDHP Plan Summary</a>
+            <a href="./Medical/Anthem_Bold_Penguin_-PPO_$4000_Summary_AS_OF_JULY_1_2026-6417a266.pdf" class="doc-link" target="_blank">PPO Plan Summary</a>
+        </div>
+
+        <div class="plan-grid">
+            <label class="plan-card">
+                <input type="radio" name="medical" value="hdhp-employee">
+                <div class="plan-name">HDHP</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$120.51</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="medical" value="ppo-employee">
+                <div class="plan-name">PPO</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$198.90</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="medical" value="hdhp-spouse">
+                <div class="plan-name">HDHP</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$264.87</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="medical" value="ppo-spouse">
+                <div class="plan-name">PPO</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$437.15</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="medical" value="hdhp-children">
+                <div class="plan-name">HDHP</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$203.42</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="medical" value="ppo-children">
+                <div class="plan-name">PPO</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$335.72</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="medical" value="hdhp-family">
+                <div class="plan-name">HDHP</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$372.01</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="medical" value="ppo-family">
+                <div class="plan-name">PPO</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$613.98</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+        </div>
+
+        <div class="waive-option">
+            <label>
+                <input type="checkbox" name="waiveMedical" id="waiveMedical">
+                <span style="font-weight: 600;">Waive Medical Coverage</span> - I decline medical coverage
+            </label>
+        </div>
+
+        <h2>Dental Coverage</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Select one dental plan or waive coverage</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents & Resources</div>
+            <a href="./Dental/Amthem_Bold_Penguin_Dental_BASIC_PLAN_Benefit_Summary-78c6241f.pdf" class="doc-link" target="_blank">Dental Basic Plan Summary</a>
+            <a href="./Dental/Anthem_Bold_Penguin_Dental_BUY_UP_Plan_Benefit_Summary-119f12b5.pdf" class="doc-link" target="_blank">Dental Premium Plan Summary</a>
+        </div>
+
+        <div class="plan-grid">
+            <label class="plan-card">
+                <input type="radio" name="dental" value="dental-employee">
+                <div class="plan-name">Dental</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$5.54</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="dental" value="dental-premium-employee">
+                <div class="plan-name">Dental Premium</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$9.51</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="dental" value="dental-spouse">
+                <div class="plan-name">Dental</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$11.41</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="dental" value="dental-premium-spouse">
+                <div class="plan-name">Dental Premium</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$19.57</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="dental" value="dental-children">
+                <div class="plan-name">Dental</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$16.61</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="dental" value="dental-premium-children">
+                <div class="plan-name">Dental Premium</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$28.48</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="dental" value="dental-family">
+                <div class="plan-name">Dental</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$23.81</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="dental" value="dental-premium-family">
+                <div class="plan-name">Dental Premium</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$40.81</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+        </div>
+
+        <div class="waive-option">
+            <label>
+                <input type="checkbox" name="waiveDental" id="waiveDental">
+                <span style="font-weight: 600;">Waive Dental Coverage</span> - I decline dental coverage
+            </label>
+        </div>
+
+        <h2>Vision Coverage</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Select one vision plan or waive coverage</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents & Resources</div>
+            <a href="./Vision/Amthem_Bold_Penguin_Vision_BASIC_PLAN_Benefit_Summary-7557f232.pdf" class="doc-link" target="_blank">Vision Basic Plan Summary</a>
+            <a href="./Vision/Anthem_Bold_Penguin_Vision_BUY_UP_Plan_Benefit_Summary-96936e20.pdf" class="doc-link" target="_blank">Vision Premium Plan Summary</a>
+        </div>
+
+        <div class="plan-grid">
+            <label class="plan-card">
+                <input type="radio" name="vision" value="vision-employee">
+                <div class="plan-name">Vision</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$1.07</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="vision" value="vision-premium-employee">
+                <div class="plan-name">Vision Premium</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$1.54</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="vision" value="vision-spouse">
+                <div class="plan-name">Vision</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$2.36</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="vision" value="vision-premium-spouse">
+                <div class="plan-name">Vision Premium</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$3.39</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="vision" value="vision-children">
+                <div class="plan-name">Vision</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$2.42</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="vision" value="vision-premium-children">
+                <div class="plan-name">Vision Premium</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$3.48</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="vision" value="vision-family">
+                <div class="plan-name">Vision</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$3.97</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="vision" value="vision-premium-family">
+                <div class="plan-name">Vision Premium</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$5.72</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+        </div>
+
+        <div class="waive-option">
+            <label>
+                <input type="checkbox" name="waiveVision" id="waiveVision">
+                <span style="font-weight: 600;">Waive Vision Coverage</span> - I decline vision coverage
+            </label>
+        </div>
+
+        <h2>Company Paid Plans</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">These benefits are provided by Bold Penguin at no cost to you</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents</div>
+            <a href="./Company Paid Plans/Salary_STD_Summary_-_Mututal_of_Omaha.pdf" class="doc-link" target="_blank">Short Term Disability Summary</a>
+            <a href="./Company Paid Plans/Salary_LTD_Summary_-_Mututal_of_Omaha.pdf" class="doc-link" target="_blank">Long Term Disability Summary</a>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Company-Provided Benefits (No Employee Cost):</strong></p>
+            <ul>
+                <li><strong>Basic Life with AD&D:</strong> $10,000 coverage - Provided by Mutual of Omaha</li>
+                <li><strong>Short Term Disability:</strong> Salary replacement coverage - Provided by Mutual of Omaha</li>
+                <li><strong>Long Term Disability:</strong> Long-term income protection - Provided by Mutual of Omaha</li>
+            </ul>
+            <p style="margin-top: 15px; font-style: italic;">These benefits are automatically included in your enrollment. No action required.</p>
+        </div>
+
+        <h2>Voluntary Life Insurance</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Optional supplemental life insurance for you, your spouse, and children</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Voluntary Life Resources</div>
+            <a href="https://eoi-online.mutualofomaha.com/#/home" class="doc-link" target="_blank">Evidence of Insurability (EOI) Form</a>
+            <a href="https://www.mutualofomaha.com/" class="doc-link" target="_blank">Mutual of Omaha Plan Details</a>
+            <a href="./Voluntary Life/Voluntary_Life_Summary_SALARIED_-_Mutual_of_Omaha.pdf" class="doc-link" target="_blank">Voluntary Life Summary (Salaried)</a>
+            <a href="./Voluntary Life/Voluntary_Life_Summary_HOURLY_-_Mutual_of_Omaha.pdf" class="doc-link" target="_blank">Voluntary Life Summary (Hourly)</a>
+        </div>
+
+        <h3>Employee Voluntary Life with AD&D</h3>
+        <div class="info-box">
+            <p><strong>Coverage Details:</strong></p>
+            <ul>
+                <li>Coverage up to <strong>$500,000</strong></li>
+                <li>$150,000 or less is guaranteed (no evidence of insurability required)</li>
+                <li>Above $150,000 requires completion of Evidence of Insurability form</li>
+                <li>Rate shown is based on $150,000 coverage</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="volLifeEmployee">Do you want Employee Voluntary Life?</label>
+                    <select id="volLifeEmployee" name="volLifeEmployee" onchange="toggleVolLifeEmployee()">
+                        <option value="decline">Decline Coverage</option>
+                        <option value="enroll">Enroll in Coverage</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="volLifeEmployeeSection" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="volLifeEmployeeAmount">Coverage Amount <span class="required">*</span></label>
+                        <input type="number" id="volLifeEmployeeAmount" name="volLifeEmployeeAmount" min="0" max="500000" step="10000" placeholder="0">
+                        <small style="font-size: 12px; color: #001D00; opacity: 0.6; margin-top: 5px; display: block;">
+                            Amounts over $150,000 require Evidence of Insurability
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label for="volLifeEmployeeRate">Estimated Cost per Pay Period</label>
+                        <input type="text" id="volLifeEmployeeRate" name="volLifeEmployeeRate" value="$14.40" readonly style="background-color: rgba(67, 220, 201, 0.1);">
+                    </div>
+                </div>
+
+                <h4 style="font-size: 18px; font-weight: 500; color: #001D00; margin: 25px 0 15px 0;">Beneficiaries</h4>
+                <p style="font-size: 14px; margin-bottom: 15px; opacity: 0.8;">Add up to 20 beneficiaries (percentages must total 100%)</p>
+
+                <div id="employeeBeneficiariesContainer">
+                    <!-- Beneficiaries will be added here -->
+                </div>
+
+                <button type="button" class="btn-add" onclick="addEmployeeBeneficiary()">+ Add Beneficiary</button>
+            </div>
+        </div>
+
+        <h3>Spouse Voluntary Life with AD&D</h3>
+        <p style="font-size: 14px; margin-bottom: 15px; opacity: 0.8;">Coverage: $10,000 | Cost: $0.96 per pay period</p>
+
+        <div class="form-section">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="volLifeSpouse">Do you want Spouse Voluntary Life?</label>
+                    <select id="volLifeSpouse" name="volLifeSpouse" onchange="toggleVolLifeSpouse()">
+                        <option value="decline">Decline Coverage</option>
+                        <option value="enroll">Enroll in Coverage</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="volLifeSpouseSection" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="volLifeSpouseCoverage">Coverage Amount</label>
+                        <input type="text" id="volLifeSpouseCoverage" value="$10,000.00" readonly style="background-color: rgba(67, 220, 201, 0.1);">
+                    </div>
+                    <div class="form-group">
+                        <label for="volLifeSpouseRate">Cost per Pay Period</label>
+                        <input type="text" id="volLifeSpouseRate" value="$0.96" readonly style="background-color: rgba(67, 220, 201, 0.1);">
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Select Spouse/Domestic Partner from Dependents</label>
+                        <div id="spouseSelectionContainer" style="padding: 15px; background-color: rgba(67, 220, 201, 0.05); border: 2px solid #43DCC9; display: grid; grid-template-columns: 1fr; gap: 10px;">
+                            <p style="font-size: 14px; opacity: 0.6;">Please add your spouse in the Dependents section above first</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="font-size: 18px; font-weight: 500; color: #001D00; margin: 25px 0 15px 0;">Beneficiaries</h4>
+                <div id="spouseBeneficiariesContainer"></div>
+                <button type="button" class="btn-add" onclick="addSpouseBeneficiary()">+ Add Beneficiary</button>
+
+                <h4 style="font-size: 18px; font-weight: 500; color: #001D00; margin: 25px 0 15px 0;">Contingent Beneficiaries</h4>
+                <p style="font-size: 14px; margin-bottom: 15px; opacity: 0.8;">If primary beneficiaries are unavailable</p>
+                <div id="spouseContingentBeneficiariesContainer"></div>
+                <button type="button" class="btn-add" onclick="addSpouseContingentBeneficiary()">+ Add Contingent Beneficiary</button>
+            </div>
+        </div>
+
+        <h3>Child Voluntary Life with AD&D</h3>
+        <p style="font-size: 14px; margin-bottom: 15px; opacity: 0.8;">Coverage: $10,000 per child | Cost: $0.92 per pay period</p>
+
+        <div class="form-section">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="volLifeChild">Do you want Child Voluntary Life?</label>
+                    <select id="volLifeChild" name="volLifeChild" onchange="toggleVolLifeChild()">
+                        <option value="decline">Decline Coverage</option>
+                        <option value="enroll">Enroll in Coverage</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="volLifeChildSection" style="display: none;">
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label>Select Children from Dependents (1-20 children required)</label>
+                        <div id="childSelectionContainer" style="padding: 15px; background-color: rgba(67, 220, 201, 0.05); border: 2px solid #43DCC9; display: grid; grid-template-columns: 1fr; gap: 10px;">
+                            <p style="font-size: 14px; opacity: 0.6;">Please add your children in the Dependents section above first</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="font-size: 18px; font-weight: 500; color: #001D00; margin: 25px 0 15px 0;">Beneficiaries</h4>
+                <div id="childBeneficiariesContainer"></div>
+                <button type="button" class="btn-add" onclick="addChildBeneficiary()">+ Add Beneficiary</button>
+            </div>
+        </div>
+
+        <h2>Accident Insurance</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Coverage for accidental injuries</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents</div>
+            <a href="./Anthem_Bold_Penguin_Accident_Ben_Summary.pdf" class="doc-link" target="_blank">Accident Insurance Benefit Summary</a>
+        </div>
+
+        <div class="plan-grid">
+            <label class="plan-card">
+                <input type="radio" name="accident" value="accident-employee">
+                <div class="plan-name">Accident Insurance</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$3.75</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="accident" value="accident-spouse">
+                <div class="plan-name">Accident Insurance</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$6.04</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="accident" value="accident-children">
+                <div class="plan-name">Accident Insurance</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$6.59</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="accident" value="accident-family">
+                <div class="plan-name">Accident Insurance</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$10.28</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+        </div>
+
+        <div class="waive-option">
+            <label>
+                <input type="checkbox" name="waiveAccident" id="waiveAccident">
+                <span style="font-weight: 600;">Waive Accident Insurance</span> - I decline accident insurance
+            </label>
+        </div>
+
+        <h2>Hospital Indemnity</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Cash benefits for hospital stays</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents</div>
+            <a href="./Hospital Indemnity/Anthem_Bold_Penguin_Hospital_Plan_1000_BenSummary.pdf" class="doc-link" target="_blank">$1,000 Hospital Indemnity Summary</a>
+            <a href="./Hospital Indemnity/Anthem_Bold_Penguin_Hospital_Plan_500_BenSummary.pdf" class="doc-link" target="_blank">$500 Hospital Indemnity Summary</a>
+        </div>
+
+        <div class="plan-grid">
+            <label class="plan-card">
+                <input type="radio" name="hospital" value="hospital-500-employee">
+                <div class="plan-name">$500 Hospital Indemnity</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$4.38</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="hospital" value="hospital-1000-employee">
+                <div class="plan-name">$1,000 Hospital Indemnity</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$8.23</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="hospital" value="hospital-500-spouse">
+                <div class="plan-name">$500 Hospital Indemnity</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$9.14</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="hospital" value="hospital-1000-spouse">
+                <div class="plan-name">$1,000 Hospital Indemnity</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$17.16</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="hospital" value="hospital-500-children">
+                <div class="plan-name">$500 Hospital Indemnity</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$6.66</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="hospital" value="hospital-1000-children">
+                <div class="plan-name">$1,000 Hospital Indemnity</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$12.63</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="hospital" value="hospital-500-family">
+                <div class="plan-name">$500 Hospital Indemnity</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$11.75</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="hospital" value="hospital-1000-family">
+                <div class="plan-name">$1,000 Hospital Indemnity</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price">$22.17</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Family</div>
+            </label>
+        </div>
+
+        <div class="waive-option">
+            <label>
+                <input type="checkbox" name="waiveHospital" id="waiveHospital">
+                <span style="font-weight: 600;">Waive Hospital Indemnity</span> - I decline hospital indemnity
+            </label>
+        </div>
+
+        <h2>Critical Illness Insurance</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Coverage for critical illness diagnoses - Employee coverage is $25,000; Spouse $12,500; and child(ren) are auto-enrolled at $6,250</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents</div>
+            <a href="./Critial Illness/anthem_Bold_Penguin_Critical_Illness_Ben_Summary.pdf" class="doc-link" target="_blank">Critical Illness Benefit Summary</a>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Important:</strong> Rates are based on employee age. Age of spouse will be the same as age of employee.</p>
+        </div>
+
+        <div class="form-section">
+            <label for="criticalAge" style="display: block; margin-bottom: 8px; font-weight: 600; color: #001D00;">
+                Employee Age <span class="required">*</span>
+            </label>
+            <select id="criticalAge" name="criticalAge" onchange="updateCriticalRates()" style="width: 200px; padding: 10px; border: 2px solid #43DCC9; border-radius: 4px; font-size: 14px; color: #001D00; background-color: #FBF6EE;">
+                <option value="">Select age</option>
+                <option value="18-24">18-24</option>
+                <option value="25-29">25-29</option>
+                <option value="30-34">30-34</option>
+                <option value="35-39">35-39</option>
+                <option value="40-44">40-44</option>
+                <option value="45-49">45-49</option>
+                <option value="50-54">50-54</option>
+                <option value="55-59">55-59</option>
+                <option value="60-64">60-64</option>
+                <option value="65-69">65-69</option>
+                <option value="70-74">70-74</option>
+                <option value="75-79">75-79</option>
+                <option value="80-84">80-84</option>
+            </select>
+        </div>
+
+        <div class="plan-grid" id="criticalPlansGrid" style="margin-top: 20px;">
+            <label class="plan-card">
+                <input type="radio" name="critical" value="critical-employee" id="critical-employee">
+                <div class="plan-name">Critical Illness</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price" id="critical-employee-price">Select age</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="critical" value="critical-spouse" id="critical-spouse">
+                <div class="plan-name">Critical Illness</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price" id="critical-spouse-price">Select age</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Spouse</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="critical" value="critical-children" id="critical-children">
+                <div class="plan-name">Critical Illness</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price" id="critical-children-price">Select age</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Child(ren)</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="critical" value="critical-family" id="critical-family">
+                <div class="plan-name">Critical Illness</div>
+                <div class="plan-provider">Anthem BlueCross BlueShield</div>
+                <div class="plan-price" id="critical-family-price">Select age</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Family</div>
+            </label>
+        </div>
+
+        <div class="waive-option">
+            <label>
+                <input type="checkbox" name="waiveCritical" id="waiveCritical">
+                <span style="font-weight: 600;">Waive Critical Illness</span> - I decline critical illness insurance
+            </label>
+        </div>
+
+        <h2>Norton LifeLock Identity Protection</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Identity theft protection and monitoring</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents</div>
+            <a href="./Norton  LifeLock/Norton_LifeLock_Summary1.pdf" class="doc-link" target="_blank">Norton LifeLock Summary</a>
+        </div>
+
+        <div class="plan-grid">
+            <label class="plan-card">
+                <input type="radio" name="norton" value="norton-essential-employee" checked>
+                <div class="plan-name">Norton LifeLock Essential</div>
+                <div class="plan-provider">Norton LifeLock</div>
+                <div class="plan-price">$0.00</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card selected">
+                <input type="radio" name="norton" value="norton-premium-employee">
+                <div class="plan-name">Norton LifeLock Premium</div>
+                <div class="plan-provider">Norton LifeLock</div>
+                <div class="plan-price">$1.62</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee Only</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="norton" value="norton-essential-family">
+                <div class="plan-name">Norton LifeLock Essential</div>
+                <div class="plan-provider">Norton LifeLock</div>
+                <div class="plan-price">$3.92</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Family</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="norton" value="norton-premium-family">
+                <div class="plan-name">Norton LifeLock Premium</div>
+                <div class="plan-provider">Norton LifeLock</div>
+                <div class="plan-price">$4.38</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Employee + Family</div>
+            </label>
+        </div>
+
+        <h2>Pet Partners Pet Insurance</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Health insurance for your pets</p>
+
+        <div class="document-links">
+            <div class="document-links-title">Plan Documents & Resources</div>
+            <a href="./Pet Partners/PetPartner_EmployeeSummary_BoldPenguin_05_22_2025.pdf" class="doc-link" target="_blank">Pet Partners Employee Summary</a>
+            <a href="./Pet Partners/PetPartners_One_page_Benenefits.pdf" class="doc-link" target="_blank">Benefits Overview</a>
+            <a href="./Pet Partners/PetPartners_GuideToPreExistingConditions.pdf" class="doc-link" target="_blank">Pre-Existing Conditions Guide</a>
+            <a href="./Pet Partners/PetPartners_Prior_Coverage_Credit.pdf" class="doc-link" target="_blank">Prior Coverage Credit</a>
+        </div>
+
+        <div class="plan-grid">
+            <label class="plan-card">
+                <input type="radio" name="pet" value="pet-dogs-no-wellness">
+                <div class="plan-name">Pet Partners</div>
+                <div class="plan-provider">Pet Partners</div>
+                <div class="plan-price">$20.58</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Dogs without wellness</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="pet" value="pet-dogs-wellness">
+                <div class="plan-name">Pet Partners</div>
+                <div class="plan-provider">Pet Partners</div>
+                <div class="plan-price">$29.34</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Dogs with wellness</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="pet" value="pet-cats-no-wellness">
+                <div class="plan-name">Pet Partners</div>
+                <div class="plan-provider">Pet Partners</div>
+                <div class="plan-price">$10.49</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Cats without wellness</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="pet" value="pet-cats-wellness">
+                <div class="plan-name">Pet Partners</div>
+                <div class="plan-provider">Pet Partners</div>
+                <div class="plan-price">$17.30</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Cats with wellness</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="pet" value="pet-both-no-wellness">
+                <div class="plan-name">Pet Partners</div>
+                <div class="plan-provider">Pet Partners</div>
+                <div class="plan-price">$31.07</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Dogs and Cats without wellness</div>
+            </label>
+
+            <label class="plan-card">
+                <input type="radio" name="pet" value="pet-both-wellness">
+                <div class="plan-name">Pet Partners</div>
+                <div class="plan-provider">Pet Partners</div>
+                <div class="plan-price">$46.64</div>
+                <div class="plan-period">per pay period</div>
+                <div class="plan-coverage">Dogs and Cats with wellness</div>
+            </label>
+        </div>
+
+        <div class="waive-option">
+            <label>
+                <input type="checkbox" name="waivePet" id="waivePet">
+                <span style="font-weight: 600;">Waive Pet Insurance</span> - I decline pet insurance
+            </label>
+        </div>
+
+        <h2>Flexible Spending Account (FSA)</h2>
+        <p style="margin-bottom: 20px; font-size: 14px; color: #001D00; opacity: 0.8;">Dependent Care FSA for childcare expenses</p>
+
+        <div class="document-links">
+            <div class="document-links-title">FSA Resources</div>
+            <a href="http://www.floreshr.com" class="doc-link" target="_blank">FloresHR - FSA Information & Claims</a>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Dependent Care FSA Details:</strong></p>
+            <ul>
+                <li>Maximum annual contribution: <strong>$5,000 per family</strong> ($2,500 if filing separate tax returns)</li>
+                <li>Covers childcare expenses for children under age 13</li>
+                <li>Covers care for dependents physically or mentally incapable of self-care</li>
+                <li>Pre-tax contributions - this is a "use it or lose it" account</li>
+                <li>Funds must be used in 2026 for expenses incurred in 2026</li>
+            </ul>
+        </div>
+
+        <div class="form-section" id="fsaFormSection">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fsaAmount">Annual FSA Contribution Amount</label>
+                    <input type="number" id="fsaAmount" name="fsaAmount" min="0" max="5000" step="100" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <div style="padding: 12px 15px; background-color: rgba(67, 220, 201, 0.1); border: 2px solid #43DCC9; font-size: 14px;">
+                        Maximum: $5,000 per family
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="waive-option">
+            <label>
+                <input type="checkbox" name="waiveFSA" id="waiveFSA">
+                <span style="font-weight: 600;">Waive FSA</span> - I decline to participate in the FSA
+            </label>
+        </div>
+
+        <div class="signature-section">
+            <h2>Certification and Signature</h2>
+            <p style="margin: 20px 0; font-size: 14px; line-height: 1.8;">
+                I certify that the information provided on this form is true and complete. I understand that my benefit elections will remain in effect for the entire plan year unless I experience a qualifying life event. I acknowledge that I have received and reviewed the Summary Plan Descriptions for all benefits in which I am enrolling.
+            </p>
+
+            <div class="signature-row">
+                <div class="form-group">
+                    <label for="signature">Employee Signature <span class="required">*</span></label>
+                    <div class="signature-canvas-container">
+                        <canvas id="signatureCanvas" width="500" height="150"></canvas>
+                    </div>
+                    <div class="signature-controls">
+                        <button type="button" class="btn-clear-signature" onclick="clearSignature()">Clear Signature</button>
+                    </div>
+                    <div id="signatureStatus" class="signature-status" style="display: none;">Signature captured</div>
+                </div>
+                <div class="form-group">
+                    <label for="signatureDate">Date <span class="required">*</span></label>
+                    <input type="date" id="signatureDate" name="signatureDate" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" onclick="submitForm()">Download Completed Form</button>
+
+            <p style="margin-top: 20px; font-size: 13px; color: #001D00; opacity: 0.7; text-align: center; line-height: 1.6;">
+                By submitting this form, you certify that all information provided is accurate and complete.
+                After downloading, please email the form to <strong>brett.patton@boldpenguin.com</strong> to complete your enrollment.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let dependentCount = 0;
+        let activeDependents = new Set();
+
+        // Add plan card selection highlighting
+        document.querySelectorAll('.plan-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                const groupName = radio.name;
+
+                document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+                    r.closest('.plan-card').classList.remove('selected');
+                });
+
+                this.classList.add('selected');
+            });
+        });
+
+        // Handle waive checkboxes (including FSA)
+        document.addEventListener('DOMContentLoaded', function() {
+            setupWaiveCheckboxes();
+        });
+
+        function setupWaiveCheckboxes() {
+            document.querySelectorAll('.waive-option input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const category = this.id.replace('waive', '').toLowerCase();
+
+                    if (category === 'fsa') {
+                        const fsaInput = document.getElementById('fsaAmount');
+                        const fsaSection = document.getElementById('fsaFormSection');
+
+                        if (this.checked) {
+                            fsaInput.value = '';
+                            fsaInput.disabled = true;
+                            fsaSection.style.opacity = '0.5';
+                        } else {
+                            fsaInput.disabled = false;
+                            fsaSection.style.opacity = '1';
+                        }
+                    } else {
+                        const radios = document.querySelectorAll(`input[name="${category}"]`);
+
+                        if (this.checked) {
+                            radios.forEach(radio => {
+                                radio.checked = false;
+                                if (radio.closest('.plan-card')) {
+                                    radio.closest('.plan-card').classList.remove('selected');
+                                    radio.disabled = true;
+                                    radio.closest('.plan-card').style.opacity = '0.5';
+                                    radio.closest('.plan-card').style.cursor = 'not-allowed';
+                                }
+                            });
+                        } else {
+                            radios.forEach(radio => {
+                                radio.disabled = false;
+                                if (radio.closest('.plan-card')) {
+                                    radio.closest('.plan-card').style.opacity = '1';
+                                    radio.closest('.plan-card').style.cursor = 'pointer';
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        function addDependent() {
+            dependentCount++;
+            activeDependents.add(dependentCount);
+            const container = document.getElementById('dependentsContainer');
+            const dependentHTML = `
+                <div class="dependent-entry" id="dependent-${dependentCount}">
+                    <div class="dependent-header">
+                        <span class="dependent-number">Dependent ${dependentCount}</span>
+                        <button type="button" class="btn-remove" onclick="removeDependent(${dependentCount})">Remove</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" name="dependent${dependentCount}FirstName" id="dependent${dependentCount}FirstName" onchange="updateDependentCheckboxes()">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" name="dependent${dependentCount}LastName" id="dependent${dependentCount}LastName" onchange="updateDependentCheckboxes()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" name="dependent${dependentCount}DOB" id="dependent${dependentCount}DOB">
+                        </div>
+                        <div class="form-group">
+                            <label>Relationship</label>
+                            <select name="dependent${dependentCount}Relationship" id="dependent${dependentCount}Relationship" onchange="updateDependentCheckboxes()">
+                                <option value="">Select Relationship</option>
+                                <option value="spouse">Spouse</option>
+                                <option value="domestic-partner">Domestic Partner</option>
+                                <option value="child">Child</option>
+                                <option value="stepchild">Stepchild</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Social Security Number (Last 4 Digits)</label>
+                            <input type="text" name="dependent${dependentCount}SSN" id="dependent${dependentCount}SSN" maxlength="4" placeholder="XXXX">
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', dependentHTML);
+            updateDependentCheckboxes();
+        }
+
+        function removeDependent(id) {
+            const element = document.getElementById(`dependent-${id}`);
+            if (element) {
+                element.remove();
+                activeDependents.delete(id);
+                updateDependentCheckboxes();
+            }
+        }
+
+        function updateDependentCheckboxes() {
+            const checkboxContainer = document.getElementById('dependentCheckboxes');
+            const selectorSection = document.getElementById('dependentSelector');
+
+            if (activeDependents.size === 0) {
+                selectorSection.style.display = 'none';
+                return;
+            }
+
+            selectorSection.style.display = 'block';
+            checkboxContainer.innerHTML = '';
+
+            activeDependents.forEach(id => {
+                const firstName = document.getElementById(`dependent${id}FirstName`)?.value || '';
+                const lastName = document.getElementById(`dependent${id}LastName`)?.value || '';
+                const relationship = document.getElementById(`dependent${id}Relationship`)?.value || '';
+
+                let displayName = `Dependent ${id}`;
+                if (firstName || lastName) {
+                    displayName = `${firstName} ${lastName}`.trim();
+                }
+                if (relationship) {
+                    displayName += ` (${relationship.charAt(0).toUpperCase() + relationship.slice(1).replace('-', ' ')})`;
+                }
+
+                const checkboxHTML = `
+                    <div class="dependent-checkbox-item">
+                        <input type="checkbox" id="selectDependent${id}" name="selectedDependents" value="${id}" checked>
+                        <label for="selectDependent${id}">${displayName}</label>
+                    </div>
+                `;
+                checkboxContainer.insertAdjacentHTML('beforeend', checkboxHTML);
+            });
+
+            // Also update voluntary life sections
+            updateVolLifeSpouseSelection();
+            updateVolLifeChildSelection();
+        }
+
+        function updateVolLifeSpouseSelection() {
+            const container = document.getElementById('spouseSelectionContainer');
+
+            if (activeDependents.size === 0) {
+                container.innerHTML = '<p style="font-size: 14px; opacity: 0.6;">Please add your spouse in the Dependents section above first</p>';
+                return;
+            }
+
+            // Find spouse dependents
+            const spouses = [];
+            activeDependents.forEach(id => {
+                const relationship = document.getElementById(`dependent${id}Relationship`)?.value || '';
+                if (relationship === 'spouse' || relationship === 'domestic-partner') {
+                    const firstName = document.getElementById(`dependent${id}FirstName`)?.value || '';
+                    const lastName = document.getElementById(`dependent${id}LastName`)?.value || '';
+                    const dob = document.getElementById(`dependent${id}DOB`)?.value || '';
+                    spouses.push({ id, firstName, lastName, relationship, dob });
+                }
+            });
+
+            if (spouses.length === 0) {
+                container.innerHTML = '<p style="font-size: 14px; opacity: 0.6;">No spouse or domestic partner found in dependents. Please add one above.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            spouses.forEach(spouse => {
+                const displayName = `${spouse.firstName} ${spouse.lastName}`.trim() || `Dependent ${spouse.id}`;
+                const relLabel = spouse.relationship === 'domestic-partner' ? 'Domestic Partner' : 'Spouse';
+                const html = `
+                    <div class="dependent-checkbox-item" style="margin-bottom: 8px;">
+                        <input type="radio" id="spouseSelect${spouse.id}" name="volLifeSpouseDependent" value="${spouse.id}" style="width: 18px; height: 18px; margin-right: 10px;">
+                        <label for="spouseSelect${spouse.id}" style="cursor: pointer; margin: 0; font-weight: 500;">
+                            ${displayName} (${relLabel}) - DOB: ${spouse.dob || 'Not provided'}
+                        </label>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function updateVolLifeChildSelection() {
+            const container = document.getElementById('childSelectionContainer');
+
+            if (activeDependents.size === 0) {
+                container.innerHTML = '<p style="font-size: 14px; opacity: 0.6;">Please add your children in the Dependents section above first</p>';
+                return;
+            }
+
+            // Find child dependents
+            const children = [];
+            activeDependents.forEach(id => {
+                const relationship = document.getElementById(`dependent${id}Relationship`)?.value || '';
+                if (relationship === 'child' || relationship === 'stepchild') {
+                    const firstName = document.getElementById(`dependent${id}FirstName`)?.value || '';
+                    const lastName = document.getElementById(`dependent${id}LastName`)?.value || '';
+                    const dob = document.getElementById(`dependent${id}DOB`)?.value || '';
+                    children.push({ id, firstName, lastName, relationship, dob });
+                }
+            });
+
+            if (children.length === 0) {
+                container.innerHTML = '<p style="font-size: 14px; opacity: 0.6;">No children found in dependents. Please add children above.</p>';
+                return;
+            }
+
+            container.innerHTML = '<p style="font-size: 14px; margin-bottom: 10px; font-weight: 500; color: #001D00;">Select children to cover (minimum 1, maximum 20):</p>';
+            children.forEach(child => {
+                const displayName = `${child.firstName} ${child.lastName}`.trim() || `Dependent ${child.id}`;
+                const relLabel = child.relationship === 'stepchild' ? 'Stepchild' : 'Child';
+                const html = `
+                    <div class="dependent-checkbox-item" style="margin-bottom: 8px;">
+                        <input type="checkbox" id="childSelect${child.id}" name="volLifeChildDependents" value="${child.id}" style="width: 18px; height: 18px; margin-right: 10px;">
+                        <label for="childSelect${child.id}" style="cursor: pointer; margin: 0; font-weight: 400;">
+                            ${displayName} (${relLabel}) - DOB: ${child.dob || 'Not provided'}
+                        </label>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function updateCriticalRates() {
+            const ageSelect = document.getElementById('criticalAge');
+            const selectedAge = ageSelect.value;
+
+            // Rate table based on employee age (biweekly rates)
+            const rates = {
+                '18-24': { employee: 3.00, spouse: 4.65, children: 4.08, family: 5.90 },
+                '25-29': { employee: 3.77, spouse: 5.77, children: 4.85, family: 7.08 },
+                '30-34': { employee: 4.28, spouse: 6.54, children: 5.36, family: 7.79 },
+                '35-39': { employee: 5.60, spouse: 8.50, children: 6.67, family: 9.75 },
+                '40-44': { employee: 7.70, spouse: 11.70, children: 8.77, family: 12.95 },
+                '45-49': { employee: 11.62, spouse: 17.73, children: 12.70, family: 18.98 },
+                '50-54': { employee: 16.32, spouse: 25.08, children: 17.40, family: 26.33 },
+                '55-59': { employee: 22.83, spouse: 35.39, children: 23.91, family: 36.64 },
+                '60-64': { employee: 32.46, spouse: 50.48, children: 33.53, family: 51.73 },
+                '65-69': { employee: 44.52, spouse: 69.00, children: 45.59, family: 70.25 },
+                '70-74': { employee: 60.36, spouse: 93.48, children: 61.44, family: 94.73 },
+                '75-79': { employee: 80.84, spouse: 124.87, children: 81.92, family: 126.12 },
+                '80-84': { employee: 95.28, spouse: 146.94, children: 96.36, family: 148.20 }
+            };
+
+            if (selectedAge && rates[selectedAge]) {
+                const ageRates = rates[selectedAge];
+
+                // Update prices
+                document.getElementById('critical-employee-price').textContent = '$' + ageRates.employee.toFixed(2);
+                document.getElementById('critical-spouse-price').textContent = '$' + ageRates.spouse.toFixed(2);
+                document.getElementById('critical-children-price').textContent = '$' + ageRates.children.toFixed(2);
+                document.getElementById('critical-family-price').textContent = '$' + ageRates.family.toFixed(2);
+
+                // Enable radio buttons
+                document.getElementById('critical-employee').disabled = false;
+                document.getElementById('critical-spouse').disabled = false;
+                document.getElementById('critical-children').disabled = false;
+                document.getElementById('critical-family').disabled = false;
+            } else {
+                // Reset to "Select age"
+                document.getElementById('critical-employee-price').textContent = 'Select age';
+                document.getElementById('critical-spouse-price').textContent = 'Select age';
+                document.getElementById('critical-children-price').textContent = 'Select age';
+                document.getElementById('critical-family-price').textContent = 'Select age';
+
+                // Disable radio buttons
+                document.getElementById('critical-employee').disabled = true;
+                document.getElementById('critical-spouse').disabled = true;
+                document.getElementById('critical-children').disabled = true;
+                document.getElementById('critical-family').disabled = true;
+            }
+        }
+
+        function submitForm() {
+            // Validate required fields
+            const validationErrors = validateForm();
+
+            if (validationErrors.length > 0) {
+                alert('Please complete the following required fields:\n\n' + validationErrors.join('\n'));
+                return false;
+            }
+
+            // Check if signature exists
+            const canvas = document.getElementById('signatureCanvas');
+            const ctx = canvas.getContext('2d');
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const hasSignature = imageData.data.some(channel => channel !== 0);
+
+            if (!hasSignature) {
+                alert('Please sign the form before submitting.');
+                return false;
+            }
+
+            const signatureDate = document.getElementById('signatureDate').value;
+            if (!signatureDate) {
+                alert('Please enter the signature date.');
+                return false;
+            }
+
+            // Additional validations
+            const additionalErrors = validateEnrollmentSelections();
+            if (additionalErrors.length > 0) {
+                alert('Please review the following:\n\n' + additionalErrors.join('\n'));
+                return false;
+            }
+
+            // Collect all form data
+            const formData = collectFormData();
+
+            // Generate downloadable HTML document
+            const htmlDocument = generateEnrollmentDocument(formData);
+
+            // Create blob and download
+            const blob = new Blob([htmlDocument], { type: 'text/html' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Benefits_Enrollment_${formData.firstName}_${formData.lastName}_${new Date().toISOString().split('T')[0]}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+
+            // Show success message with instructions
+            setTimeout(() => {
+                alert('✓ Your enrollment form has been downloaded!\n\n' +
+                      'Next Steps:\n' +
+                      '1. Locate the downloaded file in your Downloads folder\n' +
+                      '2. Email it to: brett.patton@boldpenguin.com\n' +
+                      '3. Use subject: "Benefits Enrollment - ' + formData.firstName + ' ' + formData.lastName + '"\n\n' +
+                      'Thank you for completing your benefits enrollment!');
+            }, 500);
+
+            return false;
+        }
+
+        function generateEnrollmentDocument(data) {
+            const signatureCanvas = document.getElementById('signatureCanvas');
+            const signatureImage = signatureCanvas.toDataURL('image/png');
+
+            return `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Benefits Enrollment - ${data.firstName} ${data.lastName}</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            color: #001D00;
+            background-color: #FBF6EE;
+        }
+        .header {
+            border-bottom: 3px solid #43DCC9;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #001D00;
+            font-size: 32px;
+            margin: 0 0 10px 0;
+        }
+        h2 {
+            color: #001D00;
+            font-size: 24px;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E1F480;
+        }
+        .info-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #43DCC9;
+        }
+        .field {
+            margin-bottom: 10px;
+        }
+        .field-label {
+            font-weight: 600;
+            color: #001D00;
+        }
+        .field-value {
+            color: #001D00;
+            margin-left: 10px;
+        }
+        .signature-box {
+            border: 2px solid #001D00;
+            padding: 10px;
+            background: white;
+            margin-top: 10px;
+        }
+        .signature-box img {
+            max-width: 400px;
+            height: auto;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #001D00;
+            font-size: 12px;
+            color: #001D00;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Benefits Enrollment Form</h1>
+        <p style="font-size: 16px; margin: 5px 0;">Bold Penguin</p>
+        <p style="font-size: 14px; margin: 5px 0;">Submission Date: ${new Date().toLocaleDateString()}</p>
+    </div>
+
+    <h2>Employee Information</h2>
+    <div class="info-section">
+        <div class="field"><span class="field-label">Name:</span><span class="field-value">${data.firstName} ${data.lastName}</span></div>
+        <div class="field"><span class="field-label">Email:</span><span class="field-value">${data.email}</span></div>
+        <div class="field"><span class="field-label">Phone:</span><span class="field-value">${data.phone}</span></div>
+        <div class="field"><span class="field-label">Date of Birth:</span><span class="field-value">${data.dob}</span></div>
+        <div class="field"><span class="field-label">Event Date:</span><span class="field-value">${data.eventDate}</span></div>
+    </div>
+
+    ${data.dependents.length > 0 ? `
+    <h2>Dependents</h2>
+    <div class="info-section">
+        ${data.dependents.map((dep, i) => `
+            <div class="field">
+                <span class="field-label">Dependent ${i + 1}:</span>
+                <span class="field-value">${dep.firstName} ${dep.lastName} - ${dep.relationship} - DOB: ${dep.dob}</span>
+            </div>
+        `).join('')}
+        ${data.selectedDependents.length > 0 ? `<div class="field"><span class="field-label">Selected for Coverage:</span><span class="field-value">${data.selectedDependents.join(', ')}</span></div>` : ''}
+    </div>
+    ` : ''}
+
+    <h2>Medical Coverage</h2>
+    <div class="info-section">
+        ${data.waiveMedical ?
+            '<div class="field"><span class="field-value">WAIVED</span></div>' :
+            `<div class="field"><span class="field-label">Plan:</span><span class="field-value">${data.medical}</span></div>`
+        }
+    </div>
+
+    <h2>Dental Coverage</h2>
+    <div class="info-section">
+        ${data.waiveDental ?
+            '<div class="field"><span class="field-value">WAIVED</span></div>' :
+            `<div class="field"><span class="field-label">Plan:</span><span class="field-value">${data.dental}</span></div>`
+        }
+    </div>
+
+    <h2>Vision Coverage</h2>
+    <div class="info-section">
+        ${data.waiveVision ?
+            '<div class="field"><span class="field-value">WAIVED</span></div>' :
+            `<div class="field"><span class="field-label">Plan:</span><span class="field-value">${data.vision}</span></div>`
+        }
+    </div>
+
+    <h2>Voluntary Life Insurance</h2>
+    <div class="info-section">
+        <div class="field"><span class="field-label">Employee:</span><span class="field-value">${data.volLifeEmployee}${data.volLifeEmployee === 'enroll' ? ' - $' + data.volLifeEmployeeAmount : ''}</span></div>
+        <div class="field"><span class="field-label">Spouse:</span><span class="field-value">${data.volLifeSpouse}${data.volLifeSpouse === 'enroll' && data.volLifeSpouseDependent !== 'Not selected' ? ' - Dependent ' + data.volLifeSpouseDependent : ''}</span></div>
+        <div class="field"><span class="field-label">Child:</span><span class="field-value">${data.volLifeChild}${data.volLifeChild === 'enroll' && data.volLifeChildDependents.length > 0 ? ' - ' + data.volLifeChildDependents.join(', ') : ''}</span></div>
+    </div>
+
+    <h2>Supplemental Insurance</h2>
+    <div class="info-section">
+        <div class="field"><span class="field-label">Accident Insurance:</span><span class="field-value">${data.waiveAccident ? 'WAIVED' : data.accident}</span></div>
+        <div class="field"><span class="field-label">Hospital Indemnity:</span><span class="field-value">${data.waiveHospital ? 'WAIVED' : data.hospital}</span></div>
+        <div class="field"><span class="field-label">Critical Illness:</span><span class="field-value">${data.waiveCritical ? 'WAIVED' : (data.critical + (data.criticalAge ? ' (Age: ' + data.criticalAge + ')' : ''))}</span></div>
+        <div class="field"><span class="field-label">Norton LifeLock:</span><span class="field-value">${data.norton}</span></div>
+        <div class="field"><span class="field-label">Pet Insurance:</span><span class="field-value">${data.waivePet ? 'WAIVED' : data.pet}</span></div>
+    </div>
+
+    <h2>Flexible Spending Account (FSA)</h2>
+    <div class="info-section">
+        ${data.waiveFSA ?
+            '<div class="field"><span class="field-value">WAIVED</span></div>' :
+            `<div class="field"><span class="field-label">Annual Contribution:</span><span class="field-value">$${data.fsaAmount}</span></div>`
+        }
+    </div>
+
+    <h2>Signature</h2>
+    <div class="info-section">
+        <div class="field"><span class="field-label">Date:</span><span class="field-value">${data.signatureDate}</span></div>
+        <div class="signature-box">
+            <img src="${signatureImage}" alt="Employee Signature">
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>This enrollment form was completed electronically on ${new Date().toLocaleString()}.</p>
+        <p>Please email this document to brett.patton@boldpenguin.com to complete your benefits enrollment.</p>
+    </div>
+</body>
+</html>`;
+        }
+
+        function validateForm() {
+            const errors = [];
+
+            // Required employee information
+            if (!document.getElementById('firstName').value.trim()) {
+                errors.push('- First Name');
+            }
+            if (!document.getElementById('lastName').value.trim()) {
+                errors.push('- Last Name');
+            }
+            if (!document.getElementById('email').value.trim()) {
+                errors.push('- Email Address');
+            } else if (!isValidEmail(document.getElementById('email').value)) {
+                errors.push('- Valid Email Address (current email format is invalid)');
+            }
+            if (!document.getElementById('dob').value) {
+                errors.push('- Date of Birth');
+            }
+
+            return errors;
+        }
+
+        function validateEnrollmentSelections() {
+            const errors = [];
+
+            // Check that at least one benefit is selected or waived
+            const medical = getSelectedRadio('medical');
+            const waiveMedical = document.getElementById('waiveMedical').checked;
+            if (medical === 'Not selected' && !waiveMedical) {
+                errors.push('- Please select a Medical plan or waive coverage');
+            }
+
+            const dental = getSelectedRadio('dental');
+            const waiveDental = document.getElementById('waiveDental').checked;
+            if (dental === 'Not selected' && !waiveDental) {
+                errors.push('- Please select a Dental plan or waive coverage');
+            }
+
+            const vision = getSelectedRadio('vision');
+            const waiveVision = document.getElementById('waiveVision').checked;
+            if (vision === 'Not selected' && !waiveVision) {
+                errors.push('- Please select a Vision plan or waive coverage');
+            }
+
+            // Validate FSA amount
+            const fsaAmount = parseFloat(document.getElementById('fsaAmount').value) || 0;
+            const waiveFSA = document.getElementById('waiveFSA').checked;
+            if (!waiveFSA && fsaAmount > 5000) {
+                errors.push('- FSA contribution cannot exceed $5,000');
+            }
+
+            // Validate Critical Illness age selection
+            const critical = getSelectedRadio('critical');
+            const waiveCritical = document.getElementById('waiveCritical').checked;
+            const criticalAge = document.getElementById('criticalAge').value;
+            if (critical !== 'Not selected' && !waiveCritical && !criticalAge) {
+                errors.push('- Please select your age for Critical Illness coverage');
+            }
+
+            // Validate Voluntary Life Employee Amount if enrolled
+            const volLifeEmployee = document.getElementById('volLifeEmployee').value;
+            const volLifeEmployeeAmount = parseFloat(document.getElementById('volLifeEmployeeAmount').value) || 0;
+            if (volLifeEmployee === 'enroll' && volLifeEmployeeAmount === 0) {
+                errors.push('- Please enter a coverage amount for Employee Voluntary Life');
+            }
+            if (volLifeEmployee === 'enroll' && volLifeEmployeeAmount > 500000) {
+                errors.push('- Employee Voluntary Life coverage cannot exceed $500,000');
+            }
+
+            // Validate Voluntary Life Spouse selection
+            const volLifeSpouse = document.getElementById('volLifeSpouse').value;
+            const volLifeSpouseDependent = getSelectedRadio('volLifeSpouseDependent');
+            if (volLifeSpouse === 'enroll' && volLifeSpouseDependent === 'Not selected') {
+                errors.push('- Please select a spouse/domestic partner for Spouse Voluntary Life coverage');
+            }
+
+            // Validate Voluntary Life Child selection
+            const volLifeChild = document.getElementById('volLifeChild').value;
+            const selectedChildren = document.querySelectorAll('input[name="volLifeChildDependents"]:checked').length;
+            if (volLifeChild === 'enroll' && selectedChildren === 0) {
+                errors.push('- Please select at least one child for Child Voluntary Life coverage');
+            }
+            if (volLifeChild === 'enroll' && selectedChildren > 20) {
+                errors.push('- Child Voluntary Life coverage is limited to 20 children maximum');
+            }
+
+            return errors;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function collectFormData() {
+            const data = {
+                // Employee Information
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                dob: document.getElementById('dob').value,
+                eventDate: document.getElementById('eventDate').value,
+
+                // Dependents
+                dependents: [],
+                selectedDependents: [],
+
+                // Benefits
+                medical: getSelectedRadio('medical'),
+                waiveMedical: document.getElementById('waiveMedical').checked,
+                dental: getSelectedRadio('dental'),
+                waiveDental: document.getElementById('waiveDental').checked,
+                vision: getSelectedRadio('vision'),
+                waiveVision: document.getElementById('waiveVision').checked,
+
+                // Voluntary Life
+                volLifeEmployee: document.getElementById('volLifeEmployee').value,
+                volLifeEmployeeAmount: document.getElementById('volLifeEmployeeAmount').value,
+                volLifeSpouse: document.getElementById('volLifeSpouse').value,
+                volLifeSpouseDependent: getSelectedRadio('volLifeSpouseDependent'),
+                volLifeChild: document.getElementById('volLifeChild').value,
+                volLifeChildDependents: [],
+
+                // Supplemental Insurance
+                accident: getSelectedRadio('accident'),
+                waiveAccident: document.getElementById('waiveAccident').checked,
+                hospital: getSelectedRadio('hospital'),
+                waiveHospital: document.getElementById('waiveHospital').checked,
+                criticalAge: document.getElementById('criticalAge').value,
+                critical: getSelectedRadio('critical'),
+                waiveCritical: document.getElementById('waiveCritical').checked,
+                norton: getSelectedRadio('norton'),
+                pet: getSelectedRadio('pet'),
+                waivePet: document.getElementById('waivePet').checked,
+
+                // FSA
+                fsaAmount: document.getElementById('fsaAmount').value,
+                waiveFSA: document.getElementById('waiveFSA').checked,
+
+                // Signature
+                signatureDate: document.getElementById('signatureDate').value
+            };
+
+            // Collect dependents
+            activeDependents.forEach(id => {
+                const firstName = document.getElementById(`dependent${id}FirstName`)?.value;
+                const lastName = document.getElementById(`dependent${id}LastName`)?.value;
+                const dob = document.getElementById(`dependent${id}DOB`)?.value;
+                const relationship = document.getElementById(`dependent${id}Relationship`)?.value;
+                if (firstName || lastName) {
+                    data.dependents.push({ firstName, lastName, dob, relationship });
+                }
+            });
+
+            // Collect selected dependents for coverage
+            document.querySelectorAll('input[name="selectedDependents"]:checked').forEach(cb => {
+                data.selectedDependents.push(cb.value);
+            });
+
+            // Collect selected children for voluntary life
+            document.querySelectorAll('input[name="volLifeChildDependents"]:checked').forEach(cb => {
+                const id = cb.value;
+                const firstName = document.getElementById(`dependent${id}FirstName`)?.value;
+                const lastName = document.getElementById(`dependent${id}LastName`)?.value;
+                data.volLifeChildDependents.push(`${firstName} ${lastName}`.trim() || `Dependent ${id}`);
+            });
+
+            return data;
+        }
+
+        function getSelectedRadio(name) {
+            const selected = document.querySelector(`input[name="${name}"]:checked`);
+            return selected ? selected.value : 'Not selected';
+        }
+
+        function formatEmailBody(data) {
+            let body = `BENEFITS ENROLLMENT FORM
+==============================================
+
+EMPLOYEE INFORMATION
+Name: ${data.firstName} ${data.lastName}
+Email: ${data.email}
+Phone: ${data.phone}
+Date of Birth: ${data.dob}
+Event Date: ${data.eventDate}
+
+`;
+
+            // Dependents
+            if (data.dependents.length > 0) {
+                body += `DEPENDENTS\n`;
+                data.dependents.forEach((dep, index) => {
+                    body += `${index + 1}. ${dep.firstName} ${dep.lastName} - ${dep.relationship} - DOB: ${dep.dob}\n`;
+                });
+                body += `\nSelected for Coverage: ${data.selectedDependents.length > 0 ? data.selectedDependents.join(', ') : 'None'}\n\n`;
+            }
+
+            // Medical
+            body += `MEDICAL COVERAGE\n`;
+            if (data.waiveMedical) {
+                body += `Status: WAIVED\n\n`;
+            } else {
+                body += `Plan: ${data.medical}\n\n`;
+            }
+
+            // Dental
+            body += `DENTAL COVERAGE\n`;
+            if (data.waiveDental) {
+                body += `Status: WAIVED\n\n`;
+            } else {
+                body += `Plan: ${data.dental}\n\n`;
+            }
+
+            // Vision
+            body += `VISION COVERAGE\n`;
+            if (data.waiveVision) {
+                body += `Status: WAIVED\n\n`;
+            } else {
+                body += `Plan: ${data.vision}\n\n`;
+            }
+
+            // Voluntary Life
+            body += `VOLUNTARY LIFE INSURANCE\n`;
+            body += `Employee: ${data.volLifeEmployee}`;
+            if (data.volLifeEmployee === 'enroll') {
+                body += ` - Amount: $${data.volLifeEmployeeAmount}`;
+            }
+            body += `\n\nSpouse: ${data.volLifeSpouse}`;
+            if (data.volLifeSpouse === 'enroll' && data.volLifeSpouseDependent !== 'Not selected') {
+                // Get spouse name from dependents
+                const spouseId = data.volLifeSpouseDependent;
+                const spouseName = data.dependents.find(d => d.firstName || d.lastName) || {};
+                body += ` - Covered: Dependent ${spouseId}`;
+            }
+            body += `\n\nChild: ${data.volLifeChild}`;
+            if (data.volLifeChild === 'enroll' && data.volLifeChildDependents.length > 0) {
+                body += ` - Covered: ${data.volLifeChildDependents.join(', ')}`;
+            }
+            body += `\n\n`;
+
+            // Accident
+            body += `ACCIDENT INSURANCE\n`;
+            if (data.waiveAccident) {
+                body += `Status: WAIVED\n\n`;
+            } else {
+                body += `Plan: ${data.accident}\n\n`;
+            }
+
+            // Hospital Indemnity
+            body += `HOSPITAL INDEMNITY\n`;
+            if (data.waiveHospital) {
+                body += `Status: WAIVED\n\n`;
+            } else {
+                body += `Plan: ${data.hospital}\n\n`;
+            }
+
+            // Critical Illness
+            body += `CRITICAL ILLNESS\n`;
+            if (data.waiveCritical) {
+                body += `Status: WAIVED\n\n`;
+            } else {
+                body += `Employee Age: ${data.criticalAge || 'Not selected'}\n`;
+                body += `Plan: ${data.critical}\n\n`;
+            }
+
+            // Norton LifeLock
+            body += `NORTON LIFELOCK\n`;
+            body += `Plan: ${data.norton}\n\n`;
+
+            // Pet Insurance
+            body += `PET INSURANCE\n`;
+            if (data.waivePet) {
+                body += `Status: WAIVED\n\n`;
+            } else {
+                body += `Plan: ${data.pet}\n\n`;
+            }
+
+            // FSA
+            body += `FLEXIBLE SPENDING ACCOUNT (FSA)\n`;
+            if (data.waiveFSA) {
+                body += `Status: WAIVED\n\n`;
+            } else {
+                body += `Annual Contribution: $${data.fsaAmount}\n\n`;
+            }
+
+            // Signature
+            body += `CERTIFICATION\n`;
+            body += `Signed on: ${data.signatureDate}\n`;
+            body += `Digital signature captured (see attached form for signature image)\n\n`;
+
+            body += `==============================================\n`;
+            body += `Please review and process this enrollment.\n`;
+
+            return body;
+        }
+
+        // Signature pad functionality
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let signatureCanvas;
+        let ctx;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            signatureCanvas = document.getElementById('signatureCanvas');
+            ctx = signatureCanvas.getContext('2d');
+
+            // Set up canvas for drawing
+            ctx.strokeStyle = '#001D00';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Mouse events
+            signatureCanvas.addEventListener('mousedown', startDrawing);
+            signatureCanvas.addEventListener('mousemove', draw);
+            signatureCanvas.addEventListener('mouseup', stopDrawing);
+            signatureCanvas.addEventListener('mouseout', stopDrawing);
+
+            // Touch events for mobile devices
+            signatureCanvas.addEventListener('touchstart', handleTouchStart, { passive: false });
+            signatureCanvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+            signatureCanvas.addEventListener('touchend', stopDrawing);
+        });
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const rect = signatureCanvas.getBoundingClientRect();
+            lastX = e.clientX - rect.left;
+            lastY = e.clientY - rect.top;
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+
+            const rect = signatureCanvas.getBoundingClientRect();
+            const currentX = e.clientX - rect.left;
+            const currentY = e.clientY - rect.top;
+
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(currentX, currentY);
+            ctx.stroke();
+
+            lastX = currentX;
+            lastY = currentY;
+
+            // Show status
+            document.getElementById('signatureStatus').style.display = 'block';
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = signatureCanvas.getBoundingClientRect();
+            lastX = touch.clientX - rect.left;
+            lastY = touch.clientY - rect.top;
+            isDrawing = true;
+        }
+
+        function handleTouchMove(e) {
+            e.preventDefault();
+            if (!isDrawing) return;
+
+            const touch = e.touches[0];
+            const rect = signatureCanvas.getBoundingClientRect();
+            const currentX = touch.clientX - rect.left;
+            const currentY = touch.clientY - rect.top;
+
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(currentX, currentY);
+            ctx.stroke();
+
+            lastX = currentX;
+            lastY = currentY;
+
+            // Show status
+            document.getElementById('signatureStatus').style.display = 'block';
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+            document.getElementById('signatureStatus').style.display = 'none';
+        }
+
+        // Voluntary Life Insurance Functions
+        let employeeBeneficiaryCount = 0;
+        let spouseBeneficiaryCount = 0;
+        let spouseContingentBeneficiaryCount = 0;
+        let childBeneficiaryCount = 0;
+
+        function toggleVolLifeEmployee() {
+            const select = document.getElementById('volLifeEmployee');
+            const section = document.getElementById('volLifeEmployeeSection');
+            section.style.display = select.value === 'enroll' ? 'block' : 'none';
+        }
+
+        function toggleVolLifeSpouse() {
+            const select = document.getElementById('volLifeSpouse');
+            const section = document.getElementById('volLifeSpouseSection');
+            section.style.display = select.value === 'enroll' ? 'block' : 'none';
+            if (select.value === 'enroll') {
+                updateVolLifeSpouseSelection();
+            }
+        }
+
+        function toggleVolLifeChild() {
+            const select = document.getElementById('volLifeChild');
+            const section = document.getElementById('volLifeChildSection');
+            section.style.display = select.value === 'enroll' ? 'block' : 'none';
+            if (select.value === 'enroll') {
+                updateVolLifeChildSelection();
+            }
+        }
+
+        function addEmployeeBeneficiary() {
+            employeeBeneficiaryCount++;
+            const container = document.getElementById('employeeBeneficiariesContainer');
+            const html = `
+                <div class="dependent-entry" id="employeeBeneficiary-${employeeBeneficiaryCount}">
+                    <div class="dependent-header">
+                        <span class="dependent-number">Beneficiary ${employeeBeneficiaryCount}</span>
+                        <button type="button" class="btn-remove" onclick="removeEmployeeBeneficiary(${employeeBeneficiaryCount})">Remove</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" name="empBenName${employeeBeneficiaryCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>Relationship</label>
+                            <select name="empBenRelationship${employeeBeneficiaryCount}">
+                                <option value="">Select Relationship</option>
+                                <option value="spouse">Spouse</option>
+                                <option value="child">Child</option>
+                                <option value="parent">Parent</option>
+                                <option value="sibling">Sibling</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" name="empBenDOB${employeeBeneficiaryCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>Percentage</label>
+                            <input type="number" name="empBenPercentage${employeeBeneficiaryCount}" min="0" max="100" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+        }
+
+        function removeEmployeeBeneficiary(id) {
+            document.getElementById(`employeeBeneficiary-${id}`)?.remove();
+        }
+
+        function addSpouseBeneficiary() {
+            spouseBeneficiaryCount++;
+            const container = document.getElementById('spouseBeneficiariesContainer');
+            const html = `
+                <div class="dependent-entry" id="spouseBeneficiary-${spouseBeneficiaryCount}">
+                    <div class="dependent-header">
+                        <span class="dependent-number">Beneficiary ${spouseBeneficiaryCount}</span>
+                        <button type="button" class="btn-remove" onclick="removeSpouseBeneficiary(${spouseBeneficiaryCount})">Remove</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" name="spouseBenName${spouseBeneficiaryCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>Relationship</label>
+                            <select name="spouseBenRelationship${spouseBeneficiaryCount}">
+                                <option value="">Select Relationship</option>
+                                <option value="child">Child</option>
+                                <option value="parent">Parent</option>
+                                <option value="sibling">Sibling</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" name="spouseBenDOB${spouseBeneficiaryCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>Percentage</label>
+                            <input type="number" name="spouseBenPercentage${spouseBeneficiaryCount}" min="0" max="100" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+        }
+
+        function removeSpouseBeneficiary(id) {
+            document.getElementById(`spouseBeneficiary-${id}`)?.remove();
+        }
+
+        function addSpouseContingentBeneficiary() {
+            spouseContingentBeneficiaryCount++;
+            const container = document.getElementById('spouseContingentBeneficiariesContainer');
+            const html = `
+                <div class="dependent-entry" id="spouseContingentBeneficiary-${spouseContingentBeneficiaryCount}">
+                    <div class="dependent-header">
+                        <span class="dependent-number">Contingent Beneficiary ${spouseContingentBeneficiaryCount}</span>
+                        <button type="button" class="btn-remove" onclick="removeSpouseContingentBeneficiary(${spouseContingentBeneficiaryCount})">Remove</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" name="spouseContBenName${spouseContingentBeneficiaryCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>Relationship</label>
+                            <select name="spouseContBenRelationship${spouseContingentBeneficiaryCount}">
+                                <option value="">Select Relationship</option>
+                                <option value="child">Child</option>
+                                <option value="parent">Parent</option>
+                                <option value="sibling">Sibling</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" name="spouseContBenDOB${spouseContingentBeneficiaryCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>Percentage</label>
+                            <input type="number" name="spouseContBenPercentage${spouseContingentBeneficiaryCount}" min="0" max="100" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+        }
+
+        function removeSpouseContingentBeneficiary(id) {
+            document.getElementById(`spouseContingentBeneficiary-${id}`)?.remove();
+        }
+
+        function addChildBeneficiary() {
+            childBeneficiaryCount++;
+            const container = document.getElementById('childBeneficiariesContainer');
+            const html = `
+                <div class="dependent-entry" id="childBeneficiary-${childBeneficiaryCount}">
+                    <div class="dependent-header">
+                        <span class="dependent-number">Beneficiary ${childBeneficiaryCount}</span>
+                        <button type="button" class="btn-remove" onclick="removeChildBeneficiary(${childBeneficiaryCount})">Remove</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" name="childBenName${childBeneficiaryCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>Relationship</label>
+                            <select name="childBenRelationship${childBeneficiaryCount}">
+                                <option value="">Select Relationship</option>
+                                <option value="spouse">Spouse</option>
+                                <option value="parent">Parent</option>
+                                <option value="sibling">Sibling</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" name="childBenDOB${childBeneficiaryCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>Percentage</label>
+                            <input type="number" name="childBenPercentage${childBeneficiaryCount}" min="0" max="100" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+        }
+
+        function removeChildBeneficiary(id) {
+            document.getElementById(`childBeneficiary-${id}`)?.remove();
+        }
+
+        // Initialize page - disable critical illness options until age is selected
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('critical-employee').disabled = true;
+            document.getElementById('critical-spouse').disabled = true;
+            document.getElementById('critical-children').disabled = true;
+            document.getElementById('critical-family').disabled = true;
+        });
+    </script>
+</body>
+</html>
